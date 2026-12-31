@@ -633,7 +633,38 @@ select mem_id as '그룹아이디'
 from buy
 group by mem_id;
 
+-- 순서4. 'buy' 테이블에서 각 mem_id(회원 아이디)별로 총 구매 수량을 계산해서 
+--        계산한 총 구매 수량과  같이 조회 하기 위해 추가
+--        이때 SUM이라는 집계함수를 작성 하여 amount열에 조회되는 모든 행 위치의 열값들을 추출해  
+--        모두 + 합계 한  회원 그룹아이디별 총 구매 수량을 조회 화면에 같이 보여줄수 있음
+select mem_id as '그룹아이디', sum(amount) as '총_구매수량'
+from buy
+group by mem_id;
 
+-- 실습10.
+-- buy테이블에서 조회하는데...
+-- 그룹아이디별로 묶은 후 
+-- 그룹아이디별로 구매한 상품들의 총 구매 금액을 계산하여
+--   그룹아이디,         총구매수량,    					총구매_금액 을 조회하자
+select mem_id,        sum(amount) as '총구매수량',    sum(amount * price) as '총구매 금액'
+from buy
+group by mem_id;
 
+-- 실습11. 전체 회원그룹이 구매한 총 구매 수량의 평균을 구해서 조회된 결과를 보여주자
+select avg(amount) as '전체 회원 그룹들이 구매한 상품 수량의 평균'
+from buy;
+
+-- 실습12. 각~ 회원그룹들(mem_id)이 한번 구매시 몇개의 상품을 각각 구매했는지 평균 구매 갯수(수량) 조회 
+-- 참고. 각~ 회원그룹들을 식별할 유일한 고유값은 mem_id열에 저장된 그룹id를 그룹으로 묶어 주자
+select mem_id as '회원그룹아이디', avg(amount) as '평균 구매 갯수'
+from buy
+group by mem_id;
+
+-- 실습13. member테이블에 저장된 그룹회원의 전체 행의 갯수 조회
+select count(*) as '전체 행 갯수' from member;
+
+-- 실습13-1. member테이블에서 연락처(phone1,phone2열데 저장된 데이터들)가
+--          저장되어 있는 그룹회원의 레코드(행) 갯수만! 조회
+select count(phone1) '연락처가 있는 그룹 행의 수' from member;
 
 
