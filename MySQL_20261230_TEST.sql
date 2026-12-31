@@ -22,6 +22,7 @@ SELECT mem_id AS '그룹이름', prod_name AS '상품이름', amount AS '구매�
 
 -- 7번. 회원 테이블에서 '서울'에 사는 그룹회원 이름과 전화번호(국번,뒷번호 모두 포함)해서 조회해라.
 SELECT mem_name '이름', CONCAT(phone1,phone2) '전화번호' FROM member WHERE addr='서울';
+SELECT mem_name 이름, phone1 국번, phone2 지역번호 FROM member WHERE addr='서울';  -- CONCAT 아직 안배워서 답은 이거. 
 
 -- 8번. 회원 테이블에서 그룹명이 '트와이스'인  그룹 회원의 모든 열정보 조회 해라 .
 SELECT * FROM market_db.member WHERE mem_name='트와이스';
@@ -59,6 +60,7 @@ SELECT * FROM market_db.member WHERE height >=162;
 -- 18번. 구매 테이블에서 특정그룹('블랙핑크')의 구매 내역에서 
 --       가격이 50이상인 구매한_상품의_모든열 정보 조회하라 (서브쿼리)
 SELECT * FROM buy WHERE mem_id=(SELECT mem_id FROM member WHERE mem_name ='블랙핑크') AND price >=50;
+
 # SELECT * FROM buy WHERE mem_id='BLK' AND price >=50;
 # SELECT mem_id FROM member WHERE mem_name ='블랙핑크';
 # 위 두개 합친거.. 
