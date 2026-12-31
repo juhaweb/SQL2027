@@ -35,5 +35,33 @@ ORDER BY height DESC;
 # 그룹 평균키가 164이상 큰 순서대로 정렬하되, 같은 평균키를 가진 그룹들이 있을 경우 데뷔일자가 빠른순으로 정렬해서 조회. 
 SELECT * FROM market_db.member
 WHERE height >= 164
-ORDER BY height DESC, debut_date ASC;
+ORDER BY height DESC, debut_date ASC;    # ORDER BY 뒤에 WHERE 작성하면 안됨. 
 
+
+/* LIMIT 예약어
+   - 테이블에 저장된 전체행들 중에서 조회를 원하는 행의 개수를 정해서 조회할 때 사용하는 예약어. 
+   - 가장 마지막줄에 적는다! 
+   - 문법
+	 SELECT * FROM 테이블명
+     WHERE 조건식
+     ORDER BY 열이름 ASC 또는 DESC;
+     LIMIT 조회할 행의 개수;        						
+	
+    - LIMIT 조회할 행의 index 위치 번호, 조회할 행 개수;
+*/
+
+#실습 5. member 테이블에서 전체 행 데이터(레코드)중에서 3개의 행만 조회. 
+SELECT * FROM market_db.member LIMIT 3;     # ~3까지만 조회. LIMIT 0,3와 동일.
+											# 0 index행 부터 3개의 행을 잘라서 조회해줌. 
+
+#실습 6. member테이블에서 전체 행 , 데뷔일자가 빠른순 ASC으로 회원정보 3건만 조회하려면? 
+SELECT * FROM market_db.member ORDER BY debut_date ASC LIMIT 3;
+
+#실습 7. member 테이블에서 평균키가 큰 순으로 정렬,  조회한 데이터 중에서 3 index 위치 행의 레코드부터 2개의 행만 조회. 
+SELECT * FROM market_db.member ORDER BY height DESC;
+SELECT * FROM market_db.member ORDER BY height DESC LIMIT 3,2;
+
+
+
+
+                                            
